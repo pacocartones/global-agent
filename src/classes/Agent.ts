@@ -129,12 +129,7 @@ abstract class Agent {
     } else if (request.method === 'CONNECT') {
       requestUrl = 'https://' + request.path;
     } else {
-      const host = configuration.hostname ?? configuration.host;
-
-      // Node.js strips the brackets of a literal IPv6 address ("http://[::1]/"); the URL needs them back (RFC 3986, 3.2.2).
-      const urlHost = host !== undefined && net.isIPv6(host) ? '[' + host + ']' : host;
-
-      requestUrl = this.protocol + '//' + urlHost + (configuration.port === 80 || configuration.port === 443 ? '' : ':' + configuration.port) + request.path;
+      requestUrl = this.protocol + '//' + (configuration.hostname ?? configuration.host) + (configuration.port === 80 || configuration.port === 443 ? '' : ':' + configuration.port) + request.path;
     }
 
     // If a request should go to a local socket, proxying it through an HTTP
